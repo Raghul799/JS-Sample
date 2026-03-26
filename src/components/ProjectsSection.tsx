@@ -7,15 +7,15 @@ import project4 from "@/assets/project-4.jpg";
 import project5 from "@/assets/project-5.jpg";
 import project6 from "@/assets/project-6.jpg";
 
-const categories = ["All", "Interior", "UPVC", "Construction"];
+const categories = ["All", "Living Room", "Kitchen", "Bedroom", "Bathroom"];
 
 const projects = [
-  { img: project1, title: "Modern Kitchen Design", category: "Interior" },
-  { img: project2, title: "Residential Exterior", category: "Construction" },
-  { img: project3, title: "Luxury Bedroom Suite", category: "Interior" },
-  { img: project4, title: "UPVC Window Install", category: "UPVC" },
-  { img: project5, title: "Corporate Office", category: "Interior" },
-  { img: project6, title: "Commercial Building", category: "Construction" },
+  { img: project1, title: "Luxury Living Room", category: "Living Room" },
+  { img: project2, title: "Premium Modern Kitchen", category: "Kitchen" },
+  { img: project3, title: "Elegant Master Bedroom", category: "Bedroom" },
+  { img: project4, title: "Spa-Style Bathroom", category: "Bathroom" },
+  { img: project5, title: "Minimalist Home Office", category: "Living Room" },
+  { img: project6, title: "Contemporary Dining Room", category: "Kitchen" },
 ];
 
 const ProjectsSection = () => {
