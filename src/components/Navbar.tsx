@@ -28,15 +28,15 @@ const Navbar = () => {
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         scrolled
           ? "glass-card py-3"
-          : "bg-transparent py-5"
+          : "bg-transparent py-5 text-primary-foreground"
       }`}
     >
       <div className="container mx-auto flex items-center justify-between px-6">
         <a href="#hero" className="flex items-center gap-2">
-          <span className="text-2xl font-display font-bold text-primary">
+          <span className={`text-2xl font-display font-bold ${scrolled ? 'text-primary' : 'text-primary-foreground'}`}>
             JS<span className="text-accent">.</span>
           </span>
-          <span className="hidden sm:block text-sm font-display font-medium text-muted-foreground">
+          <span className={`hidden sm:block text-sm font-display font-medium ${scrolled ? 'text-muted-foreground' : 'text-primary-foreground/70'}`}>
             Building Solutions
           </span>
         </a>
@@ -47,7 +47,7 @@ const Navbar = () => {
             <a
               key={link.label}
               href={link.href}
-              className="text-sm font-medium text-foreground/70 hover:text-accent transition-colors duration-300 relative group"
+              className={`text-sm font-medium hover:text-accent transition-colors duration-300 relative group ${scrolled ? 'text-foreground/70' : 'text-primary-foreground/80'}`}
             >
               {link.label}
               <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent transition-all duration-300 group-hover:w-full" />
