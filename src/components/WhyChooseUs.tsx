@@ -116,9 +116,6 @@ const WhyChooseUs = () => {
                     className="w-full h-64 md:h-80 object-cover transition-transform duration-700 group-hover:scale-110"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-primary/60 via-transparent to-transparent" />
-                  <span className="absolute bottom-4 right-5 text-accent/30 font-display font-black text-7xl leading-none select-none">
-                    {reason.number}
-                  </span>
                 </motion.div>
               </div>
 
