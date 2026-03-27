@@ -91,17 +91,17 @@ const WhyChooseUs = () => {
         </motion.div>
 
         {/* Reasons - Alternating image + text rows */}
-        <div className="space-y-20 mb-24">
+        <div className="space-y-12 md:space-y-20 mb-16 md:mb-24">
           {reasons.map((reason, i) => (
             <motion.div
               key={reason.title}
               initial={{ opacity: 0, y: 50 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.7, delay: i * 0.15 }}
-              className={`flex flex-col ${i % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"} items-center gap-8 md:gap-12`}
+              className={`flex flex-col ${i % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"} items-center gap-5 md:gap-12`}
             >
               {/* Image */}
-              <div className="md:w-1/2 w-full">
+              <div className="md:w-1/2 w-full px-2 md:px-0">
                 <motion.div
                   className="relative rounded-2xl overflow-hidden group"
                   whileHover={{ scale: 1.02 }}
@@ -113,15 +113,15 @@ const WhyChooseUs = () => {
                     loading="lazy"
                     width={768}
                     height={512}
-                    className="w-full h-64 md:h-80 object-cover transition-transform duration-700 group-hover:scale-110"
+                    className="w-full h-52 sm:h-64 md:h-80 object-cover transition-transform duration-700 group-hover:scale-110"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-primary/60 via-transparent to-transparent" />
                 </motion.div>
               </div>
 
               {/* Text content */}
-              <div className="md:w-1/2 w-full">
-                <div className="flex items-center gap-3 mb-4">
+              <div className="md:w-1/2 w-full px-2 md:px-0 text-center md:text-left">
+                <div className="flex items-center gap-3 mb-4 justify-center md:justify-start">
                   <div className="w-11 h-11 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center">
                     <reason.icon className="w-5 h-5 text-accent" />
                   </div>
@@ -129,10 +129,10 @@ const WhyChooseUs = () => {
                     Step {reason.number}
                   </span>
                 </div>
-                <h3 className="font-display font-bold text-2xl md:text-3xl text-foreground mb-3">
+                <h3 className="font-display font-bold text-xl sm:text-2xl md:text-3xl text-foreground mb-3">
                   {reason.title}
                 </h3>
-                <p className="text-muted-foreground text-base leading-relaxed max-w-md">
+                <p className="text-muted-foreground text-sm sm:text-base leading-relaxed max-w-md mx-auto md:mx-0">
                   {reason.desc}
                 </p>
               </div>
