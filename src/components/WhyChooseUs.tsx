@@ -90,71 +90,55 @@ const WhyChooseUs = () => {
           </p>
         </motion.div>
 
-        {/* Reasons - Alternating timeline layout */}
-        <div className="relative max-w-5xl mx-auto mb-24">
-          {/* Center line */}
-          <div className="absolute left-1/2 top-0 bottom-0 w-px bg-border hidden md:block" />
-
+        {/* Reasons - Alternating image + text rows */}
+        <div className="space-y-20 mb-24">
           {reasons.map((reason, i) => (
             <motion.div
               key={reason.title}
-              initial={{ opacity: 0, y: 40 }}
+              initial={{ opacity: 0, y: 50 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: i * 0.15 }}
-              className={`relative flex items-stretch mb-16 last:mb-0 ${
-                i % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"
-              } flex-col md:gap-0 gap-4`}
+              transition={{ duration: 0.7, delay: i * 0.15 }}
+              className={`flex flex-col ${i % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"} items-center gap-8 md:gap-12`}
             >
-              {/* Content card with image */}
-              <div className={`md:w-[calc(50%-2rem)] w-full ${i % 2 === 0 ? "md:pr-0" : "md:pl-0"}`}>
-                <div className="glass-card rounded-2xl overflow-hidden group hover-lift">
-                  {/* Image with hover zoom */}
-                  <div className="relative h-48 overflow-hidden">
-                    <motion.img
-                      src={reason.image}
-                      alt={reason.title}
-                      loading="lazy"
-                      width={768}
-                      height={512}
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                      initial={{ scale: 1.15 }}
-                      animate={isInView ? { scale: 1 } : {}}
-                      transition={{ duration: 1.2, delay: i * 0.15 }}
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent" />
-                    <span className="absolute bottom-3 left-4 text-accent/40 font-display font-bold text-5xl leading-none">
-                      {reason.number}
-                    </span>
-                  </div>
-                  {/* Text content */}
-                  <div className={`p-6 ${i % 2 === 0 ? "md:text-right" : "md:text-left"}`}>
-                    <div className={`flex items-center gap-2 mb-2 ${i % 2 === 0 ? "md:justify-end" : "md:justify-start"}`}>
-                      <reason.icon className="w-4 h-4 text-accent" />
-                      <h3 className="font-display font-bold text-lg text-foreground group-hover:text-accent transition-colors duration-300">
-                        {reason.title}
-                      </h3>
-                    </div>
-                    <p className="text-muted-foreground text-sm leading-relaxed">
-                      {reason.desc}
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Center icon dot */}
-              <div className="hidden md:flex w-16 justify-center relative z-10">
+              {/* Image */}
+              <div className="md:w-1/2 w-full">
                 <motion.div
-                  className="w-12 h-12 rounded-full bg-accent/10 border-2 border-accent flex items-center justify-center"
-                  initial={{ scale: 0 }}
-                  animate={isInView ? { scale: 1 } : {}}
-                  transition={{ duration: 0.4, delay: 0.3 + i * 0.15, type: "spring" }}
+                  className="relative rounded-2xl overflow-hidden group"
+                  whileHover={{ scale: 1.02 }}
+                  transition={{ duration: 0.4 }}
                 >
-                  <reason.icon className="w-5 h-5 text-accent" />
+                  <img
+                    src={reason.image}
+                    alt={reason.title}
+                    loading="lazy"
+                    width={768}
+                    height={512}
+                    className="w-full h-64 md:h-80 object-cover transition-transform duration-700 group-hover:scale-110"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-primary/60 via-transparent to-transparent" />
+                  <span className="absolute bottom-4 right-5 text-accent/30 font-display font-black text-7xl leading-none select-none">
+                    {reason.number}
+                  </span>
                 </motion.div>
               </div>
 
-              {/* Spacer for opposite side */}
-              <div className="md:w-[calc(50%-2rem)] hidden md:block" />
+              {/* Text content */}
+              <div className="md:w-1/2 w-full">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-11 h-11 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center">
+                    <reason.icon className="w-5 h-5 text-accent" />
+                  </div>
+                  <span className="text-accent font-display font-semibold text-xs tracking-[0.15em] uppercase">
+                    Step {reason.number}
+                  </span>
+                </div>
+                <h3 className="font-display font-bold text-2xl md:text-3xl text-foreground mb-3">
+                  {reason.title}
+                </h3>
+                <p className="text-muted-foreground text-base leading-relaxed max-w-md">
+                  {reason.desc}
+                </p>
+              </div>
             </motion.div>
           ))}
         </div>
