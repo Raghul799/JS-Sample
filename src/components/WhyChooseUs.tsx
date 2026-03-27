@@ -14,21 +14,25 @@ const reasons = [
     icon: Shield,
     title: "ISO Certified",
     desc: "Internationally recognized quality standards ensuring excellence in every project we deliver.",
+    number: "01",
   },
   {
     icon: Award,
     title: "Award-Winning Designs",
     desc: "Our creative team brings fresh, innovative ideas that transform ordinary spaces into extraordinary ones.",
+    number: "02",
   },
   {
     icon: Sparkles,
     title: "Premium Materials",
     desc: "We source only the finest materials to ensure durability, beauty, and lasting value for your investment.",
+    number: "03",
   },
   {
     icon: Ruler,
     title: "Precision Craftsmanship",
     desc: "Every detail is meticulously planned and executed with millimeter-level precision and care.",
+    number: "04",
   },
 ];
 
@@ -58,11 +62,7 @@ const WhyChooseUs = () => {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section className="section-padding relative overflow-hidden" ref={ref}>
-      {/* Background decorative elements */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-accent/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
-      <div className="absolute bottom-0 left-0 w-72 h-72 bg-primary/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
-
+    <section className="section-padding relative overflow-hidden bg-secondary" ref={ref}>
       <div className="container mx-auto relative z-10">
         {/* Header */}
         <motion.div
@@ -82,63 +82,75 @@ const WhyChooseUs = () => {
           </p>
         </motion.div>
 
-        {/* Reasons grid */}
-        <div className="grid md:grid-cols-2 gap-6 mb-20">
+        {/* Reasons - Alternating timeline layout */}
+        <div className="relative max-w-4xl mx-auto mb-24">
+          {/* Center line */}
+          <div className="absolute left-1/2 top-0 bottom-0 w-px bg-border hidden md:block" />
+
           {reasons.map((reason, i) => (
             <motion.div
               key={reason.title}
-              initial={{ opacity: 0, x: i % 2 === 0 ? -30 : 30 }}
-              animate={isInView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.6, delay: i * 0.12 }}
-              className="group flex gap-5 p-6 rounded-2xl border border-border/60 bg-background hover:border-accent/30 hover:shadow-lg transition-all duration-500"
+              initial={{ opacity: 0, y: 40 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.6, delay: i * 0.15 }}
+              className={`relative flex items-center mb-12 last:mb-0 ${
+                i % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"
+              } flex-col md:gap-0 gap-4`}
             >
-              <div className="flex-shrink-0 w-14 h-14 rounded-xl bg-accent/10 group-hover:bg-accent group-hover:scale-110 flex items-center justify-center transition-all duration-500">
-                <reason.icon className="w-6 h-6 text-accent group-hover:text-accent-foreground transition-colors duration-500" />
+              {/* Content card */}
+              <div className={`md:w-[calc(50%-2rem)] w-full ${i % 2 === 0 ? "md:text-right md:pr-0" : "md:text-left md:pl-0"}`}>
+                <div className="glass-card rounded-2xl p-6 group hover-lift">
+                  <span className="text-accent/30 font-display font-bold text-4xl leading-none block mb-3">
+                    {reason.number}
+                  </span>
+                  <h3 className="font-display font-bold text-lg text-foreground mb-2 group-hover:text-accent transition-colors duration-300">
+                    {reason.title}
+                  </h3>
+                  <p className="text-muted-foreground text-sm leading-relaxed">
+                    {reason.desc}
+                  </p>
+                </div>
               </div>
-              <div>
-                <h3 className="font-display font-bold text-lg text-foreground mb-1.5 group-hover:text-accent transition-colors duration-300">
-                  {reason.title}
-                </h3>
-                <p className="text-muted-foreground text-sm leading-relaxed">
-                  {reason.desc}
-                </p>
+
+              {/* Center icon dot */}
+              <div className="hidden md:flex w-16 justify-center relative z-10">
+                <div className="w-12 h-12 rounded-full bg-accent/10 border-2 border-accent flex items-center justify-center">
+                  <reason.icon className="w-5 h-5 text-accent" />
+                </div>
               </div>
+
+              {/* Spacer for opposite side */}
+              <div className="md:w-[calc(50%-2rem)] hidden md:block" />
             </motion.div>
           ))}
         </div>
 
-        {/* Stats bar */}
+        {/* Stats row */}
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7, delay: 0.4 }}
-          className="relative rounded-3xl bg-primary p-10 md:p-14 overflow-hidden"
+          transition={{ duration: 0.7, delay: 0.5 }}
+          className="grid grid-cols-2 lg:grid-cols-4 gap-6"
         >
-          {/* Decorative glow inside stats bar */}
-          <div className="absolute top-0 left-1/4 w-64 h-64 bg-accent/10 rounded-full blur-3xl" />
-          <div className="absolute bottom-0 right-1/4 w-48 h-48 bg-accent/5 rounded-full blur-2xl" />
-
-          <div className="relative z-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
-            {stats.map((stat, i) => (
-              <motion.div
-                key={stat.label}
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={isInView ? { opacity: 1, scale: 1 } : {}}
-                transition={{ duration: 0.5, delay: 0.5 + i * 0.1 }}
-                className="text-center"
-              >
-                <div className="w-12 h-12 rounded-full bg-accent/20 flex items-center justify-center mx-auto mb-4">
-                  <stat.icon className="w-5 h-5 text-accent" />
-                </div>
-                <div className="text-4xl md:text-5xl font-display font-bold text-primary-foreground mb-1">
-                  <AnimatedCounter target={stat.value} suffix={stat.suffix} />
-                </div>
-                <p className="text-primary-foreground/60 font-display font-medium text-sm">
-                  {stat.label}
-                </p>
-              </motion.div>
-            ))}
-          </div>
+          {stats.map((stat, i) => (
+            <motion.div
+              key={stat.label}
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={isInView ? { opacity: 1, scale: 1 } : {}}
+              transition={{ duration: 0.5, delay: 0.6 + i * 0.1 }}
+              className="glass-card rounded-2xl p-8 text-center hover-lift"
+            >
+              <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center mx-auto mb-4">
+                <stat.icon className="w-5 h-5 text-accent" />
+              </div>
+              <div className="text-3xl md:text-4xl font-display font-bold text-foreground mb-1">
+                <AnimatedCounter target={stat.value} suffix={stat.suffix} />
+              </div>
+              <p className="text-muted-foreground font-display font-medium text-xs tracking-wide uppercase">
+                {stat.label}
+              </p>
+            </motion.div>
+          ))}
         </motion.div>
       </div>
     </section>
